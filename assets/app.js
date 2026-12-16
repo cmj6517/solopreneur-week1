@@ -470,7 +470,7 @@
         '</div>' +
       '</section>' +
 
-      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1강 공개 · 2강 대본 반영 · 3~4강 순차 업데이트</p></div>' +
+      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1~2강 공개 · 3~4강 순차 업데이트</p></div>' +
       '<div class="lc-grid">' + cards + '</div>' +
 
       '<div class="sec-head"><h2>바로가기</h2><p>강의 자료와 과제</p></div>' +
@@ -482,7 +482,7 @@
         '<a class="quick-card tone-violet" href="#worksheet">' +
           '<span class="qc-label">WORKSHEET</span><div class="qc-title">1주차 실전 과제 워크시트</div><div class="qc-desc">불편함 3가지 → 타깃·고통·해결책 정리 · 자동 저장 · 인쇄/PDF</div></a>' +
       '</div>' +
-      '<p class="quick-note">※ 2~4강의 슬라이드·PDF·음성·영상은 강의 제작이 끝나는 대로 이 사이트에 순차 업데이트됩니다. 2강은 현재 대본 기준의 학습 포인트가 정리되어 있습니다.</p>';
+      '<p class="quick-note">※ 1~2강의 슬라이드 요약·강의자료 PDF·강의음성을 지금 볼 수 있습니다. 3~4강의 슬라이드·PDF·음성·영상은 강의 제작이 끝나는 대로 이 사이트에 순차 업데이트됩니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
   }
 
   /* ───────────────────────── LECTURE VIEW ───────────────────────── */
@@ -585,12 +585,12 @@
 
     return '<nav class="crumbs"><a href="#home">1주차 개요</a><span class="sep">/</span><span>자료실</span></nav>' +
       '<header class="lec-hero tone-cyan">' +
-        '<div class="lec-hero-top"><span class="lec-big-no">자료실</span><span class="badge badge-ready">1강 공개</span></div>' +
+        '<div class="lec-hero-top"><span class="lec-big-no">자료실</span><span class="badge badge-ready">1~2강 공개</span></div>' +
         '<h1>1주차 강의 자료 — PDF · 음성</h1>' +
-        '<p class="lec-sub">강의 자료를 바로 열거나 내려받을 수 있습니다. 2~4강 자료는 강의가 완성되는 대로 이 곳에 추가됩니다.</p>' +
+        '<p class="lec-sub">강의 자료를 바로 열거나 내려받을 수 있습니다. 3~4강 자료는 강의가 완성되는 대로 이 곳에 추가됩니다.</p>' +
       '</header>' +
       '<div class="mat-list">' + blocksHtml + '</div>' +
-      '<p class="mat-note">※ 모든 파일은 이 웹사이트와 함께 정적 호스팅됩니다. 강의 영상(MP4, 약 75MB)은 용량이 커서 사이트에는 올리지 않았습니다. 파일은 강의 자료 공개 시점의 원본과 동일합니다.</p>';
+      '<p class="mat-note">※ 현재 1~2강의 강의자료 PDF와 강의음성 MP3를 제공합니다. 모든 파일은 이 웹사이트와 함께 정적 호스팅되며 원본과 동일합니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
   }
 
   /* ───────────────────────── SEARCH ───────────────────────── */

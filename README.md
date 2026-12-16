@@ -27,8 +27,8 @@ projects/solopreneur-week1/
 │   ├── app.js              # 렌더링 · 해시 라우팅 · 검색 · 워크시트
 │   ├── fonts/PretendardVariable.woff2
 │   └── docs/
-│       ├── lecture1-slides.pdf   # 1강 강의자료 PDF (원본과 동일)
-│       └── lecture1-audio.mp3    # 1강 강의음성 MP3 (원본과 동일)
+│       ├── lecture1-slides.pdf / lecture1-audio.mp3   # 1강 강의자료 PDF·음성 (원본과 동일)
+│       └── lecture2-slides.pdf / lecture2-audio.mp3   # 2강 강의자료 PDF·음성 (원본과 동일)
 ├── data/
 │   ├── registry.js         # window.W1.register() 레지스트리
 │   ├── lecture1.js ~ lecture4.js  # 강의별 슬라이드·핵심 요약·상세 노트·시각화 데이터
@@ -79,14 +79,15 @@ window.W1.register({
 3. 스크립트 전문을 갱신합니다: `timing.json`(또는 `script.py`)에서 `data/transcripts.js` 의 `lecN.slides` / `dur` 를 다시 생성합니다.
 4. `git add -A && git commit -m "..." && git push origin main` → Vercel `main` 자동 배포.
 
-> 2026-12-16 배포 시점 상태: **1강 전체 공개**, **2강 슬라이드·대본 반영(자료 업데이트 예정)**, **3~4강 커리큘럼 개요(자료 업데이트 예정)**.
+> 2026-12-16 19:10 기준: **1강·2강 전체 공개**(슬라이드 요약·상세 노트·스크립트·PDF·MP3), **3~4강 커리큘럼 개요(자료 업데이트 예정)**.
+> 2강은 `tmp/lecture_w1_p2/`의 완성된 `deck.html`·`script.py`·`timing.json`과 `downloads/1인창업가과정_1주차_2강_강의자료.pdf`·`..._2강_강의음성.mp3`를 반영했습니다.
 
 ## 배포
 
 - GitHub `cmj6517/solopreneur-week1` (public, `main`) → Vercel 프로젝트 `solopreneur-week1` 자동 배포.
 - 정적 사이트이며 빌드 단계가 없습니다. `vercel.json` 은 `cleanUrls` 와 캐시·보안 헤더만 설정합니다.
-- 1강 PDF(4.8MB)·MP3(15MB)는 저장소·Vercel 정적 호스팅 한도 내에 포함했습니다. 강의 영상(MP4, 약 75MB)은 용량이 커서 사이트에 올리지 않았습니다.
-- 강의 자료 원본: `downloads/1인창업가과정_1주차_강의자료.pdf`, `downloads/1인창업가과정_1주차_강의음성.mp3`, `tmp/lecture/`(deck·script·timing).
+- 1~2강 PDF(각 4.8MB)·MP3(각 15MB·14.4MB)는 저장소·Vercel 정적 호스팅 한도 내에 포함했습니다. 강의 영상(MP4, 1강 75MB·2강 30MB)은 용량이 커서 사이트에 올리지 않았습니다.
+- 강의 자료 원본: `downloads/1인창업가과정_1주차_강의자료.pdf`·`..._강의음성.mp3`, `downloads/1인창업가과정_1주차_2강_강의자료.pdf`·`..._2강_강의음성.mp3`, `tmp/lecture/`, `tmp/lecture_w1_p2/`.
 
 ## 검증
 

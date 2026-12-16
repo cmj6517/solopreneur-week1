@@ -2,7 +2,8 @@
    1인 창업가 과정 · 1주차 강의 포털 — app.js
    - data/lecture1.js ~ lecture4.js (window.W1.lectures) 를 읽어 화면을 렌더링
    - 해시 라우팅(#home, #lec1, #lec1-s03, #worksheet, #materials)
-   - 키워드 검색(슬라이드 · 요약 · 상세 노트 · 스크립트 전문)
+   - 강의자료 슬라이드 중심 보기(01~13장 장별 보기 · 전체 장 한눈에 보기 · 키보드 ←/→)
+   - 키워드 검색(슬라이드 제목 · 리드 · 핵심 요약 · 도표/시각화 블록 내용)
    - 1주차 과제 워크시트(localStorage 자동 저장 · 인쇄/PDF)
    ===================================================================== */
 (function () {
@@ -12,7 +13,6 @@
   var LECTURES = W1.lectures.slice().sort(function (a, b) { return a.no - b.no; });
   var byId = {};
   LECTURES.forEach(function (l) { byId[l.id] = l; });
-  var TR = window.W1_TRANSCRIPTS || {};
   var LECTURE_TONE = { 1: "cyan", 2: "mint", 3: "amber", 4: "violet" };
 
   /* ───────────────────────── helpers ───────────────────────── */
@@ -27,10 +27,6 @@
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
   }
   function pad(n) { return String(n).padStart(2, "0"); }
-  function mmss(sec) {
-    sec = Math.max(0, Math.round(Number(sec) || 0));
-    return pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
-  }
   function tone(t) { return "tone-" + (t || "cyan"); }
   function collectStrings(v, out) {
     out = out || [];
@@ -39,7 +35,7 @@
     if (Array.isArray(v)) { v.forEach(function (x) { collectStrings(x, out); }); return out; }
     if (typeof v === "object") {
       Object.keys(v).forEach(function (k) {
-        if (k === "href" || k === "t") return;
+        if (k === "href" || k === "t" || k === "tone") return;
         collectStrings(v[k], out);
       });
     }
@@ -383,32 +379,23 @@
     }
   }
 
-  /* ───────────────────────── shared snippets ───────────────────────── */
-  function transcriptOf(lecId, n) {
-    var t = TR[lecId];
-    return (t && t.slides && t.slides[String(n)]) || [];
-  }
-  function durOf(lecId, n) {
-    var t = TR[lecId];
-    return (t && t.dur && t.dur[String(n)]) || 0;
-  }
-  function durLabel(sec) {
-    if (!sec) return "";
-    sec = Math.round(sec);
-    if (sec < 60) return "약 " + sec + "초";
-    return "약 " + Math.floor(sec / 60) + "분 " + (sec % 60 ? (sec % 60) + "초" : "");
+  /* ───────────────────────── SLIDE DECK ───────────────────────── */
+  function slideByNo(lec, n) {
+    var list = lec.slides || [];
+    for (var i = 0; i < list.length; i++) if (list[i].n === n) return list[i];
+    return list[0];
   }
 
-  function renderSlide(lec, s) {
-    var tr = transcriptOf(lec.id, s.n);
-    var dur = durOf(lec.id, s.n);
-    var timeLabel = dur ? durLabel(dur) : "";
-    return '<article class="slide-card" id="' + lec.id + '-s' + pad(s.n) + '" data-lec="' + lec.id + '" data-n="' + s.n + '">' +
+  /* 강의자료 슬라이드 한 장 — `01 / 12` 배지 + 제목 + 리드 + 핵심 요약 + 도표/시각화 블록.
+     상세 노트·강의 스크립트·타임스탬프는 화면에 렌더링하지 않는다. */
+  function renderSlide(lec, s, opts) {
+    var total = (lec.slides || []).length;
+    var isDeck = !!(opts && opts.deck);
+    return '<article class="slide-card' + (isDeck ? ' deck-slide' : '') + '" id="' + lec.id + '-s' + pad(s.n) + '" data-lec="' + lec.id + '" data-n="' + s.n + '">' +
       '<header class="slide-head">' +
         '<div class="slide-meta">' +
-          '<span class="slide-no">SLIDE ' + pad(s.n) + '</span>' +
+          '<span class="slide-no">' + pad(s.n) + ' / ' + pad(total) + '</span>' +
           (s.eyebrow ? '<span class="slide-eyebrow">' + esc(s.eyebrow) + '</span>' : '') +
-          (timeLabel ? '<span class="slide-time">' + esc(timeLabel) + '</span>' : '') +
         '</div>' +
         '<h3 class="slide-title">' + fmt(s.title) + '</h3>' +
         (s.lead ? '<p class="slide-lead">' + fmt(s.lead) + '</p>' : '') +
@@ -416,17 +403,40 @@
       (s.summary && s.summary.length ? '<div class="summary-box"><div class="sb-title">핵심 요약</div><ul>' +
         s.summary.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join("") + '</ul></div>' : '') +
       '<div class="slide-blocks">' + (s.blocks || []).map(renderBlock).join("") + '</div>' +
-      '<details class="slide-details">' +
-        '<summary><span class="sd-ico" aria-hidden="true">＋</span><span>상세 노트' + (tr.length ? ' · 강의 스크립트 ' + tr.length + '문장' : '') + '</span></summary>' +
-        '<div class="sd-body">' +
-          (s.note || []).map(function (p) { return '<p class="sd-p">' + fmt(p) + '</p>'; }).join("") +
-          (tr.length ? '<div class="script-box"><div class="script-title">강의 스크립트 전문</div><ol class="script-list">' +
-            tr.map(function (c) {
-              return '<li>' + (c.t != null ? '<span class="sc-t">' + mmss(c.t) + '</span>' : '') + '<span class="sc-s">' + esc(c.s) + '</span></li>';
-            }).join("") + '</ol></div>' : '') +
-        '</div>' +
-      '</details>' +
     '</article>';
+  }
+
+  function deckBarHtml(lec, slideN, mode) {
+    var total = (lec.slides || []).length;
+    var isAll = mode === "all";
+    var chips = (lec.slides || []).map(function (s) {
+      var on = !isAll && s.n === slideN;
+      return '<a class="chapter-chip' + (on ? ' active' : '') + '" href="#' + lec.id + '-s' + pad(s.n) + '" data-slide="' + s.n + '" title="' + esc(pad(s.n) + '장 · ' + s.title) + '"' + (on ? ' aria-current="true"' : '') + '>' + pad(s.n) + '</a>';
+    }).join("");
+    var pct = total ? Math.round((slideN / total) * 100) : 0;
+    return '<div class="deck-top">' +
+        '<div class="deck-nav">' +
+          '<button type="button" class="deck-btn deck-prev" data-deck-act="prev" aria-label="이전 장"' + (slideN <= 1 ? ' disabled' : '') + '>← 이전 장</button>' +
+          '<span class="deck-counter" aria-live="polite"><b>' + pad(slideN) + '</b> / ' + pad(total) + '</span>' +
+          '<button type="button" class="deck-btn deck-next" data-deck-act="next" aria-label="다음 장"' + (slideN >= total ? ' disabled' : '') + '>다음 장 →</button>' +
+        '</div>' +
+        '<button type="button" class="deck-toggle" data-deck-act="toggle" aria-pressed="' + (isAll ? 'true' : 'false') + '">' +
+          (isAll ? '한 장씩 보기' : '전체 장 한눈에 보기') + '</button>' +
+      '</div>' +
+      '<nav class="chapter-nav" aria-label="슬라이드 장 선택">' +
+        '<span class="lab">' + (isAll ? '장 바로가기' : '장 선택') + '</span>' + chips +
+      '</nav>' +
+      '<div class="deck-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+  }
+
+  function deckBodyHtml(lec, slideN, mode) {
+    if (mode === "all") {
+      return '<div class="slide-list all-view">' + (lec.slides || []).map(function (s) {
+        return renderSlide(lec, s, { deck: false });
+      }).join("") + '</div>';
+    }
+    var s = slideByNo(lec, slideN);
+    return renderSlide(lec, s, { deck: true });
   }
 
   /* ───────────────────────── HOME VIEW ───────────────────────── */
@@ -437,7 +447,7 @@
         '<div class="lc-top"><span class="lc-no">LECTURE ' + pad(lec.no) + '</span><span class="badge badge-' + esc(lec.status) + '">' + esc(lec.statusText) + '</span></div>' +
         '<div class="lc-title">' + esc(lec.title) + '</div>' +
         '<div class="lc-sub">' + esc(lec.subtitle) + '</div>' +
-        '<div class="lc-meta"><span>' + esc(lec.duration) + '</span><span>슬라이드 ' + count + '개</span></div>' +
+        '<div class="lc-meta"><span>' + esc(lec.duration) + '</span><span>강의자료 ' + count + '장</span></div>' +
         '<div class="lc-go">열어 보기 →</div>' +
       '</a>';
     }).join("");
@@ -456,7 +466,7 @@
         '<div class="hero-copy">' +
           '<span class="eyebrow-pill">KAIST 창업원 · 1인 창업가 과정 · WEEK 01</span>' +
           '<h1>1인 창업가 과정<br><span class="grad">1주차 강의 포털</span></h1>' +
-          '<p class="hero-sub">1인 창업가의 시대와 성공 사례에서 15주 완주 전략까지 — 1주차 4개 강의의 핵심 요약과 상세 노트를 한 곳에서 편하게 읽어 보세요.</p>' +
+          '<p class="hero-sub">1인 창업가의 시대와 성공 사례에서 15주 완주 전략까지 — 1주차 4개 강의의 강의자료를 01~13장 슬라이드로 한 장씩 넘겨 보거나 한눈에 모아 보세요.</p>' +
           '<div class="hero-chips"><span>한 학기 · 15주</span><span>이론 30% + 실습 70%</span><span>KAIST 창업원 · 최명재 교수</span></div>' +
           '<div class="hero-steps"><span>아이디어</span><span class="arr">→</span><span>서비스 제작</span><span class="arr">→</span><span>첫 고객</span><span class="arr">→</span><span>데모데이</span></div>' +
           '<div class="hero-cta"><a class="btn btn-primary" href="#lec1">1강부터 보기 →</a><a class="btn" href="#worksheet">1주차 과제 워크시트</a></div>' +
@@ -470,7 +480,7 @@
         '</div>' +
       '</section>' +
 
-      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1~4강 전체 공개 — 슬라이드 요약 · 스크립트 · PDF · 음성</p></div>' +
+      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1~4강 전체 공개 — 슬라이드 강의자료 · PDF · 음성</p></div>' +
       '<div class="lc-grid">' + cards + '</div>' +
 
       '<div class="sec-head"><h2>바로가기</h2><p>강의 자료와 과제</p></div>' +
@@ -482,23 +492,24 @@
         '<a class="quick-card tone-violet" href="#worksheet">' +
           '<span class="qc-label">WORKSHEET</span><div class="qc-title">1주차 실전 과제 워크시트</div><div class="qc-desc">불편함 3가지 → 타깃·고통·해결책 정리 · 자동 저장 · 인쇄/PDF</div></a>' +
       '</div>' +
-      '<p class="quick-note">※ 1~4강의 슬라이드 요약·상세 노트·강의 스크립트와 강의자료 PDF·강의음성을 지금 볼 수 있습니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
+      '<p class="quick-note">※ 1~4강의 강의자료 슬라이드와 강의자료 PDF·강의음성을 지금 볼 수 있습니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
   }
 
   /* ───────────────────────── LECTURE VIEW ───────────────────────── */
-  function renderLecture(lec) {
+  function renderLecture(lec, slideN, mode) {
     var tn = tone(LECTURE_TONE[lec.no]);
-    var tr = TR[lec.id] || {};
     var mats = lec.materials || [];
     var pdf = mats.filter(function (m) { return m.type === "pdf"; })[0];
     var audio = mats.filter(function (m) { return m.type === "audio"; })[0];
     var slides = lec.slides || [];
+    mode = mode === "all" ? "all" : "single";
+    slideN = Math.max(1, Math.min(slides.length || 1, Number(slideN) || 1));
 
     var notice = "";
     if (lec.status === "preview") {
-      notice = '<div class="notice"><span class="ic">!</span><span><b>강의 제작 중입니다.</b> 이 페이지는 대본(script.py)을 기준으로 정리한 학습 포인트입니다. 완성된 슬라이드·PDF·음성·영상 자료는 제작이 끝나는 대로 이 페이지에 업데이트됩니다.</span></div>';
+      notice = '<div class="notice"><span class="ic">!</span><span><b>강의 제작 중입니다.</b> 이 페이지는 강의 자료를 기준으로 정리한 학습 포인트입니다. 완성된 슬라이드·PDF·음성·영상 자료는 제작이 끝나는 대로 이 페이지에 업데이트됩니다.</span></div>';
     } else if (lec.status === "planned") {
-      notice = '<div class="notice neutral"><span class="ic">i</span><span><b>자료 업데이트 예정.</b> 아직 제작 전인 강의의 커리큘럼 개요를 먼저 정리해 두었습니다. 강의가 완성되면 상세 슬라이드와 자료가 이 페이지에 업데이트됩니다.</span></div>';
+      notice = '<div class="notice neutral"><span class="ic">i</span><span><b>자료 업데이트 예정.</b> 아직 제작 전인 강의의 커리큘럼 개요를 먼저 정리해 두었습니다. 강의가 완성되면 강의자료 슬라이드와 자료가 이 페이지에 업데이트됩니다.</span></div>';
     }
 
     var actions = "";
@@ -514,15 +525,11 @@
     var audioHtml = audio ? '<div class="lec-audio"><label for="lec-audio-player">🎧 ' + esc(audio.title) + ' — ' + esc(audio.meta) + '</label>' +
       '<audio id="lec-audio-player" controls preload="none" src="' + esc(audio.href) + '"></audio></div>' : '';
 
-    var chapterNav = '<div class="chapter-nav"><span class="lab">슬라이드 바로가기</span>' +
-      slides.map(function (s) {
-        return '<a class="chapter-chip" href="#' + lec.id + '-s' + pad(s.n) + '" title="' + esc(s.title) + '">' + pad(s.n) + '</a>';
-      }).join("") + '</div>';
-
     var objectives = (lec.objectives || []).length ? '<div class="obj-box"><div class="obj-title">학습 목표</div><ul class="obj-list">' +
       lec.objectives.map(function (o) { return '<li><span>' + esc(o) + '</span></li>'; }).join("") + '</ul></div>' : '';
 
-    var slideHtml = slides.map(function (s) { return renderSlide(lec, s); }).join("");
+    var intro = (lec.summary || objectives) ? '<details class="lec-intro"><summary><span class="li-ico" aria-hidden="true">＋</span><span>강의 소개 · 학습 목표</span></summary><div class="li-body">' +
+      (lec.summary ? '<p class="lec-summary">' + esc(lec.summary) + '</p>' : '') + objectives + '</div></details>' : '';
 
     var endHtml = "";
     if (lec.next) {
@@ -539,18 +546,18 @@
         '<p class="lec-sub">' + esc(lec.subtitle) + '</p>' +
         '<div class="lec-meta">' +
           '<span>' + esc(lec.duration) + '</span>' +
-          '<span>슬라이드 ' + slides.length + '개</span>' +
+          '<span>강의자료 ' + slides.length + '장</span>' +
           '<span>업데이트 ' + esc(lec.updated || "") + '</span>' +
-          (tr.slides ? '<span>강의 스크립트 ' + Object.keys(tr.slides).reduce(function (a, k) { return a + tr.slides[k].length; }, 0) + '문장</span>' : '') +
         '</div>' +
-        '<p class="lec-summary">' + esc(lec.summary) + '</p>' +
-        objectives +
         '<div class="lec-actions">' + actions + '</div>' +
         audioHtml +
         notice +
-        chapterNav +
+        intro +
       '</header>' +
-      '<div class="slide-list">' + slideHtml + '</div>' +
+      '<section class="deck ' + tn + '" id="deck" data-mode="' + mode + '" aria-label="강의자료 슬라이드">' +
+        '<div class="deck-bar' + (mode === "all" ? " is-all" : "") + '" id="deck-bar">' + deckBarHtml(lec, slideN, mode) + '</div>' +
+        '<div class="deck-stage" id="deck-stage">' + deckBodyHtml(lec, slideN, mode) + '</div>' +
+      '</section>' +
       endHtml;
   }
 
@@ -599,9 +606,8 @@
     INDEX = [];
     LECTURES.forEach(function (lec) {
       (lec.slides || []).forEach(function (s) {
-        var tr = transcriptOf(lec.id, s.n).map(function (c) { return c.s; }).join(" ");
-        var raw = [lec.label, lec.title, lec.subtitle || "", s.eyebrow || "", s.title || "", s.lead || "",
-          (s.summary || []).join(" "), (s.note || []).join(" "), tr, collectStrings(s.blocks)].join("\n");
+        /* 검색 대상: 슬라이드 제목 · 리드 · 핵심 요약 · 시각화 블록 내용만 (상세 노트·강의 스크립트 제외) */
+        var raw = [s.title || "", s.lead || "", (s.summary || []).join(" "), collectStrings(s.blocks || [])].join("\n");
         INDEX.push({ lec: lec, slide: s, raw: raw, hay: raw.toLowerCase().replace(/\s+/g, " ") });
       });
     });
@@ -626,7 +632,7 @@
   }
 
   var searchInput, searchPanel, searchClear;
-  var state = { results: [], pendingTerms: null };
+  var state = { results: [], pendingTerms: null, lecId: null, slide: 1, mode: null, forceSingle: false };
 
   function hideSearchPanel() {
     if (!searchPanel) return;
@@ -643,7 +649,7 @@
     var terms = termsOf(q);
     if (!terms.length) {
       var chips = ["손익분기", "공헌이익", "AI 에이전트", "마이크로 SaaS", "불편함 3가지", "15주 로드맵", "AI 기본법", "적합도 점수표", "커피한잔"];
-      searchPanel.innerHTML = '<div class="sr-hint"><div class="sr-hint-title">키워드로 1~4강 전체를 검색합니다 — 슬라이드 요약 · 상세 노트 · 강의 스크립트</div>' +
+      searchPanel.innerHTML = '<div class="sr-hint"><div class="sr-hint-title">키워드로 1~4강 전체를 검색합니다 — 슬라이드 제목 · 핵심 요약 · 도표</div>' +
         '<div class="sr-chips">' + chips.map(function (c) { return '<button type="button" class="sr-chip" data-q="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + '</div></div>';
       showSearchPanel();
       return;
@@ -662,7 +668,7 @@
       shown.map(function (e) {
         return '<button type="button" class="sr-item" data-lec="' + e.lec.id + '" data-n="' + e.slide.n + '">' +
           '<span class="sr-top"><span class="sr-lec ' + tone(LECTURE_TONE[e.lec.no]) + '">' + esc(e.lec.label) + '</span>' +
-          '<span class="sr-no">SLIDE ' + pad(e.slide.n) + '</span></span>' +
+          '<span class="sr-no">' + pad(e.slide.n) + '장</span></span>' +
           '<span class="sr-title">' + markText(esc(e.slide.title), terms) + '</span>' +
           '<span class="sr-snip">' + makeSnippet(e.raw, terms) + '</span>' +
         '</button>';
@@ -671,6 +677,7 @@
   }
   function openSearchResult(lecId, n) {
     state.pendingTerms = termsOf(searchInput.value);
+    state.forceSingle = true;
     hideSearchPanel();
     var target = "#" + lecId + "-s" + pad(n);
     if (location.hash === target) {
@@ -726,29 +733,71 @@
     return count;
   }
 
-  function focusSlide(lecId, n, terms) {
-    var card = document.getElementById(lecId + "-s" + pad(n));
-    if (!card) return;
-    if (terms && terms.length) {
-      var lec = byId[lecId];
-      var sObj = lec && lec.slides && lec.slides.filter(function (x) { return x.n === n; })[0];
-      if (sObj) {
-        var detailText = ((sObj.note || []).join(" ") + " " + transcriptOf(lecId, n).map(function (c) { return c.s; }).join(" ")).toLowerCase();
-        var visibleText = [sObj.title, sObj.lead, (sObj.summary || []).join(" "), collectStrings(sObj.blocks || []).join(" ")].join(" ").toLowerCase();
-        var matchInDetail = terms.some(function (t) { return detailText.indexOf(t) >= 0; });
-        var matchVisible = terms.some(function (t) { return visibleText.indexOf(t) >= 0; });
-        if (matchInDetail && !matchVisible) {
-          var det = $("details.slide-details", card);
-          if (det) det.open = true;
-        }
+  /* ───────────────────────── DECK NAVIGATION ───────────────────────── */
+  function scrollDeckIntoView(smooth) {
+    var bar = document.getElementById("deck-bar");
+    if (!bar) return;
+    var head = document.getElementById("site-head");
+    var hh = head ? head.getBoundingClientRect().height : 0;
+    var y = window.scrollY + bar.getBoundingClientRect().top - hh - 10;
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+  }
+  function ensureDeckInView() {
+    var bar = document.getElementById("deck-bar");
+    if (!bar) return;
+    var head = document.getElementById("site-head");
+    var hh = head ? head.getBoundingClientRect().height : 0;
+    var r = bar.getBoundingClientRect();
+    if (r.top < hh - 2 || r.top > window.innerHeight * 0.55) scrollDeckIntoView(true);
+  }
+  function updateDeckDom(lec, opts) {
+    var bar = document.getElementById("deck-bar");
+    var stage = document.getElementById("deck-stage");
+    var deck = document.getElementById("deck");
+    if (!bar || !stage || !lec) return;
+    bar.classList.toggle("is-all", state.mode === "all");
+    bar.innerHTML = deckBarHtml(lec, state.slide, state.mode);
+    stage.innerHTML = deckBodyHtml(lec, state.slide, state.mode);
+    if (deck) deck.setAttribute("data-mode", state.mode);
+    if (opts && opts.terms && opts.terms.length) {
+      var card = document.getElementById(lec.id + "-s" + pad(state.slide));
+      if (card) highlightIn(card, opts.terms);
+    }
+    if (opts && opts.flash) {
+      var c2 = document.getElementById(lec.id + "-s" + pad(state.slide));
+      if (c2) { c2.classList.remove("flash"); void c2.offsetWidth; c2.classList.add("flash"); }
+    }
+  }
+  function showSlide(lec, n, terms, opts) {
+    opts = opts || {};
+    var total = (lec.slides || []).length;
+    n = Math.max(1, Math.min(total || 1, Number(n) || 1));
+    state.lecId = lec.id; state.slide = n; state.mode = "single";
+    if (opts.updateHash !== false) {
+      var target = "#" + lec.id + "-s" + pad(n);
+      if (location.hash !== target) {
+        try { history.replaceState(null, "", target); } catch (e) { location.hash = target; }
       }
     }
+    updateDeckDom(lec, { terms: terms, flash: !!(terms && terms.length) });
+    if (opts.ensure) ensureDeckInView();
+  }
+  function setDeckMode(lec, mode) {
+    state.mode = mode === "all" ? "all" : "single";
+    updateDeckDom(lec, null);
+    scrollDeckIntoView(false);
+  }
+  function focusCardInAll(lec, n) {
+    state.slide = n;
+    var target = "#" + lec.id + "-s" + pad(n);
+    if (location.hash !== target) {
+      try { history.replaceState(null, "", target); } catch (e) {}
+    }
+    var card = document.getElementById(lec.id + "-s" + pad(n));
+    if (!card) return;
     requestAnimationFrame(function () {
       card.scrollIntoView({ block: "start" });
-      card.classList.remove("flash");
-      void card.offsetWidth;
-      card.classList.add("flash");
-      if (terms && terms.length) highlightIn(card, terms);
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
     });
   }
 
@@ -785,6 +834,7 @@
       els.dynamic.hidden = true;
       els.dynamic.innerHTML = "";
       els.dynamic.removeAttribute("data-lec");
+      state.lecId = null; state.mode = null; state.pendingTerms = null; state.forceSingle = false;
       els.ws.hidden = false;
       initWorksheet();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -795,25 +845,42 @@
     els.dynamic.hidden = false;
 
     if (r.view === "lecture") {
-      /* 같은 강의 안에서 슬라이드로 바로 이동할 때는 다시 그리지 않고 스크롤만 한다 */
-      if (r.slide && els.dynamic.getAttribute("data-lec") === r.lec.id) {
-        var jumpTerms = state.pendingTerms;
-        state.pendingTerms = null;
-        focusSlide(r.lec.id, r.slide, jumpTerms);
+      var terms = state.pendingTerms;
+      var forceSingle = state.forceSingle;
+      state.pendingTerms = null;
+      state.forceSingle = false;
+      var sameLec = els.dynamic.getAttribute("data-lec") === r.lec.id;
+
+      /* 전체 장 보기 중 장 바로가기 → 해당 장 카드로 스크롤 */
+      if (sameLec && r.slide && state.mode === "all" && !forceSingle) {
+        focusCardInAll(r.lec, r.slide);
         return;
       }
-      els.dynamic.innerHTML = renderLecture(r.lec);
-      els.dynamic.setAttribute("data-lec", r.lec.id);
-      document.title = r.lec.label + " · " + r.lec.title + " | 1인 창업가 과정 1주차";
-      if (r.slide) {
-        var terms = state.pendingTerms;
-        state.pendingTerms = null;
-        focusSlide(r.lec.id, r.slide, terms);
-      } else {
+      /* 같은 강의 안에서 장 이동(검색 점프 포함) → 다시 그리지 않고 해당 장 슬라이드로 전환 */
+      if (sameLec && r.slide) {
+        showSlide(r.lec, r.slide, terms, { updateHash: false, ensure: false });
+        return;
+      }
+      if (sameLec && !r.slide) {
+        showSlide(r.lec, 1, null, { updateHash: true, ensure: false });
         window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      els.dynamic.innerHTML = renderLecture(r.lec, r.slide || 1, "single");
+      els.dynamic.setAttribute("data-lec", r.lec.id);
+      state.lecId = r.lec.id; state.slide = r.slide || 1; state.mode = "single";
+      document.title = r.lec.label + " · " + r.lec.title + " | 1인 창업가 과정 1주차";
+      window.scrollTo({ top: 0, behavior: "auto" });
+      if (r.slide && terms && terms.length) {
+        var card = document.getElementById(r.lec.id + "-s" + pad(r.slide));
+        if (card) {
+          highlightIn(card, terms);
+          card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+        }
       }
       return;
     }
+    state.lecId = null; state.mode = null; state.pendingTerms = null; state.forceSingle = false;
     if (r.view === "materials") {
       els.dynamic.innerHTML = renderMaterials();
       els.dynamic.removeAttribute("data-lec");
@@ -1032,6 +1099,53 @@
     });
     document.addEventListener("click", function (e) {
       if (!e.target.closest("#search-root")) hideSearchPanel();
+    });
+
+    /* 강의자료 덱 조작: 이전 장 / 다음 장 / 전체 장 한눈에 보기 / 장 번호 칩 */
+    els.dynamic.addEventListener("click", function (e) {
+      var lec = state.lecId && byId[state.lecId];
+      if (!lec) return;
+      var actEl = e.target.closest("[data-deck-act]");
+      if (actEl) {
+        var act = actEl.getAttribute("data-deck-act");
+        if (act === "prev") {
+          showSlide(lec, state.slide - 1, null, { ensure: true });
+        } else if (act === "next") {
+          showSlide(lec, state.slide + 1, null, { ensure: true });
+        } else if (act === "toggle") {
+          setDeckMode(lec, state.mode === "all" ? "single" : "all");
+        }
+        return;
+      }
+      var chip = e.target.closest(".chapter-chip");
+      if (chip) {
+        e.preventDefault();
+        var n = Number(chip.getAttribute("data-slide"));
+        if (state.mode === "all") {
+          focusCardInAll(lec, n);
+        } else {
+          showSlide(lec, n, null, { ensure: true });
+        }
+      }
+    });
+
+    /* 키보드 ← / → 로 이전 장·다음 장 (입력 중이거나 검색창이 열려 있을 때는 무시) */
+    document.addEventListener("keydown", function (e) {
+      if (!els.dynamic || els.dynamic.hidden || !state.lecId || state.mode !== "single") return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (searchPanel && !searchPanel.hidden) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var lec = byId[state.lecId];
+      if (!lec) return;
+      var total = (lec.slides || []).length;
+      if ((e.key === "ArrowLeft" && state.slide <= 1) || (e.key === "ArrowRight" && state.slide >= total)) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      showSlide(lec, state.slide + (e.key === "ArrowRight" ? 1 : -1), null, { ensure: true });
     });
 
     window.addEventListener("hashchange", applyRoute);

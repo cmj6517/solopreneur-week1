@@ -1,7 +1,7 @@
 /* 1주차 2강 — 국내외 1인 창업 성공 사례 해부와 AI 워크플로우
-   원천: tmp/lecture_w1_p2/deck.html · script.py · timing.json (2026-12-16 19:00 기준 슬라이드·대본 반영)
+   원천: tmp/lecture_w1_p2/deck.html · script.py · timing.json (2026-12-16 19:00 기준 슬라이드 반영)
    (2026-12-16 20:05 2강 최신 강의자료 PDF·BGM 적용 강의음성 MP3 반영)
-   스크립트 전문은 data/transcripts.js (lec2) 에 수록. */
+   강의자료 슬라이드(제목·리드·핵심 요약·시각화 블록) 데이터. */
 window.W1.register({
   id: "lec2",
   no: 2,

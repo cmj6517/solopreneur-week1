@@ -1,6 +1,6 @@
 /* 1주차 1강 — 1인 창업가의 시대와 성공 사례 (오리엔테이션)
    원천: tmp/lecture/deck.html · script.py · timing.json · downloads/1인창업가과정_1주차_강의자료.pdf
-   스크립트 전문은 data/transcripts.js (lec1) 에 수록. */
+   강의자료 슬라이드(제목·리드·핵심 요약·시각화 블록) 데이터. */
 window.W1.register({
   id: "lec1",
   no: 1,

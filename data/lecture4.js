@@ -1,7 +1,7 @@
 /* 1주차 4강 — 15주 완주 전략 & 1주차 실전 워크숍(아이템 발굴 프레임워크)
    원천: tmp/lecture_w1_p4/deck.html · script.py · timing.json (2026-12-16 반영)
    4강 강의자료 PDF(13쪽)·강의음성 MP3(10분 01초) 반영.
-   스크립트 전문은 data/transcripts.js (lec4) 에 수록. */
+   강의자료 슬라이드(제목·리드·핵심 요약·시각화 블록) 데이터. */
 window.W1.register({
   id: "lec4",
   no: 4,

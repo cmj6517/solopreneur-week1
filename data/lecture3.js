@@ -1,7 +1,7 @@
 /* 1주차 3강 — 1인 창업가가 빠지기 쉬운 5가지 함정과 리스크 관리
    원천: tmp/lecture_w1_p3/deck.html · script.py · timing.json (2026-12-16 반영)
    3강 강의자료 PDF(13쪽)·강의음성 MP3(10분 02초) 반영.
-   스크립트 전문은 data/transcripts.js (lec3) 에 수록. */
+   강의자료 슬라이드(제목·리드·핵심 요약·시각화 블록) 데이터. */
 window.W1.register({
   id: "lec3",
   no: 3,

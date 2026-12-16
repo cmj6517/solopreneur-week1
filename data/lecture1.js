@@ -22,7 +22,7 @@ window.W1.register({
   keywords: ["솔로프리너", "AI 에이전트", "마이크로 SaaS", "커머스", "니치 브랜드", "지식 콘텐츠", "15주 로드맵", "마인드셋", "불편함 3가지"],
   materials: [
     { type: "pdf", title: "1강 강의자료 PDF", meta: "12쪽 · 4.8MB", href: "assets/docs/lecture1-slides.pdf", download: "1인창업가과정_1주차_강의자료.pdf", note: "영상과 같은 12장 슬라이드" },
-    { type: "audio", title: "1강 강의음성 MP3", meta: "10분 28초 · 15MB · 192kbps", href: "assets/docs/lecture1-audio.mp3", download: "1인창업가과정_1주차_강의음성.mp3", note: "최명재 교수 목소리, 1.0배속" }
+    { type: "audio", title: "1강 강의음성 MP3", meta: "10분 28초 · 15.1MB · 192kbps", href: "assets/docs/lecture1-audio.mp3", download: "1인창업가과정_1주차_강의음성.mp3", note: "최명재 교수 목소리, 1.0배속 · 집중 BGM 포함" }
   ],
   slides: [
     /* ───────────────────────── SLIDE 01 · 표지 ───────────────────────── */

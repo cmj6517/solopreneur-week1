@@ -1,7 +1,6 @@
 /* 1주차 2강 — 국내외 1인 창업 성공 사례 해부와 AI 워크플로우
    원천: tmp/lecture_w1_p2/deck.html · script.py · timing.json (2026-12-16 19:00 기준 슬라이드·대본 반영)
-   완성된 PDF·MP3·MP4 는 downloads/ 에 생성되는 대로 materials 에 추가합니다.
-   (2026-12-16 19:10 2강 강의자료 PDF·강의음성 MP3 반영)
+   (2026-12-16 20:05 2강 최신 강의자료 PDF·BGM 적용 강의음성 MP3 반영)
    스크립트 전문은 data/transcripts.js (lec2) 에 수록. */
 window.W1.register({
   id: "lec2",
@@ -9,8 +8,8 @@ window.W1.register({
   label: "2강",
   title: "국내외 1인 창업 성공 사례 해부와 AI 워크플로우",
   subtitle: "국내외 1인 창업 사례와 AI 워크플로우 — 위노트 · 커피한잔 · 배너베어 세 사례로 수익 구조와 성장 방정식을 뜯어보고, 1인 창업가의 하루 AI 시간표를 짭니다",
-  duration: "10분 00초",
-  durationSec: 600.2,
+  duration: "10분 3초",
+  durationSec: 603.24,
   status: "ready",
   statusText: "강의 자료 공개",
   updated: "2026-12-16",
@@ -24,7 +23,7 @@ window.W1.register({
   keywords: ["위노트", "커피한잔", "배너베어", "공헌이익", "손익분기", "첫 고객 100명", "성장 방정식", "AI 워크플로우", "에이전트 배치표"],
   materials: [
     { type: "pdf", title: "2강 강의자료 PDF", meta: "12쪽 · 4.8MB", href: "assets/docs/lecture2-slides.pdf", download: "1인창업가과정_1주차_2강_강의자료.pdf", note: "영상과 같은 12장 슬라이드" },
-    { type: "audio", title: "2강 강의음성 MP3", meta: "10분 00초 · 14.4MB", href: "assets/docs/lecture2-audio.mp3", download: "1인창업가과정_1주차_2강_강의음성.mp3", note: "최명재 교수 목소리, 1.0배속" }
+    { type: "audio", title: "2강 강의음성 MP3", meta: "10분 3초 · 14.5MB", href: "assets/docs/lecture2-audio.mp3", download: "1인창업가과정_1주차_2강_강의음성.mp3", note: "최명재 교수 목소리, 1.0배속 · 집중 BGM 포함" }
   ],
   slides: [
     /* ───────────────────────── SLIDE 01 · 표지 ───────────────────────── */

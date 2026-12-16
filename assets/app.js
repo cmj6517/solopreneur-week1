@@ -420,7 +420,7 @@
         '<summary><span class="sd-ico" aria-hidden="true">＋</span><span>상세 노트' + (tr.length ? ' · 강의 스크립트 ' + tr.length + '문장' : '') + '</span></summary>' +
         '<div class="sd-body">' +
           (s.note || []).map(function (p) { return '<p class="sd-p">' + fmt(p) + '</p>'; }).join("") +
-          (tr.length ? '<div class="script-box"><div class="script-title">강의 스크립트 전문' + (lec.id === 'lec2' ? ' (대본 초안 기준)' : '') + '</div><ol class="script-list">' +
+          (tr.length ? '<div class="script-box"><div class="script-title">강의 스크립트 전문</div><ol class="script-list">' +
             tr.map(function (c) {
               return '<li>' + (c.t != null ? '<span class="sc-t">' + mmss(c.t) + '</span>' : '') + '<span class="sc-s">' + esc(c.s) + '</span></li>';
             }).join("") + '</ol></div>' : '') +
@@ -470,7 +470,7 @@
         '</div>' +
       '</section>' +
 
-      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1~2강 공개 · 3~4강 순차 업데이트</p></div>' +
+      '<div class="sec-head"><h2>1주차 강의 1~4강</h2><p>1~4강 전체 공개 — 슬라이드 요약 · 스크립트 · PDF · 음성</p></div>' +
       '<div class="lc-grid">' + cards + '</div>' +
 
       '<div class="sec-head"><h2>바로가기</h2><p>강의 자료와 과제</p></div>' +
@@ -478,11 +478,11 @@
         '<a class="quick-card tone-cyan" href="assets/docs/lecture1-slides.pdf" target="_blank" rel="noopener">' +
           '<span class="qc-label">PDF · 12쪽</span><div class="qc-title">1강 강의자료 PDF 열기</div><div class="qc-desc">4.8MB · 브라우저 새 창에서 바로 보기</div></a>' +
         '<a class="quick-card tone-mint" href="#materials">' +
-          '<span class="qc-label">AUDIO · 10분 28초</span><div class="qc-title">1강 강의음성 MP3 듣기</div><div class="qc-desc">15MB · 자료실에서 바로 듣고 다운로드</div></a>' +
+          '<span class="qc-label">AUDIO · 10분 28초</span><div class="qc-title">1강 강의음성 MP3 듣기</div><div class="qc-desc">15.1MB · 자료실에서 바로 듣고 다운로드</div></a>' +
         '<a class="quick-card tone-violet" href="#worksheet">' +
           '<span class="qc-label">WORKSHEET</span><div class="qc-title">1주차 실전 과제 워크시트</div><div class="qc-desc">불편함 3가지 → 타깃·고통·해결책 정리 · 자동 저장 · 인쇄/PDF</div></a>' +
       '</div>' +
-      '<p class="quick-note">※ 1~2강의 슬라이드 요약·강의자료 PDF·강의음성을 지금 볼 수 있습니다. 3~4강의 슬라이드·PDF·음성·영상은 강의 제작이 끝나는 대로 이 사이트에 순차 업데이트됩니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
+      '<p class="quick-note">※ 1~4강의 슬라이드 요약·상세 노트·강의 스크립트와 강의자료 PDF·강의음성을 지금 볼 수 있습니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
   }
 
   /* ───────────────────────── LECTURE VIEW ───────────────────────── */
@@ -585,12 +585,12 @@
 
     return '<nav class="crumbs"><a href="#home">1주차 개요</a><span class="sep">/</span><span>자료실</span></nav>' +
       '<header class="lec-hero tone-cyan">' +
-        '<div class="lec-hero-top"><span class="lec-big-no">자료실</span><span class="badge badge-ready">1~2강 공개</span></div>' +
+        '<div class="lec-hero-top"><span class="lec-big-no">자료실</span><span class="badge badge-ready">1~4강 공개</span></div>' +
         '<h1>1주차 강의 자료 — PDF · 음성</h1>' +
-        '<p class="lec-sub">강의 자료를 바로 열거나 내려받을 수 있습니다. 3~4강 자료는 강의가 완성되는 대로 이 곳에 추가됩니다.</p>' +
+        '<p class="lec-sub">1~4강 강의자료 PDF와 강의음성 MP3를 바로 열거나 내려받을 수 있습니다.</p>' +
       '</header>' +
       '<div class="mat-list">' + blocksHtml + '</div>' +
-      '<p class="mat-note">※ 현재 1~2강의 강의자료 PDF와 강의음성 MP3를 제공합니다. 모든 파일은 이 웹사이트와 함께 정적 호스팅되며 원본과 동일합니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
+      '<p class="mat-note">※ 1~4강의 강의자료 PDF와 강의음성 MP3를 제공합니다. 모든 파일은 이 웹사이트와 함께 정적 호스팅되며 원본과 동일합니다. 강의 영상(MP4)은 용량이 커서 사이트에는 올리지 않았습니다.</p>';
   }
 
   /* ───────────────────────── SEARCH ───────────────────────── */

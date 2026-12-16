@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 창업가 과정 · 1주차 강의 포털 | KAIST 창업원</title>
+<meta name="description" content="KAIST 창업원 1인 창업가 과정 1주차 1~4강 강의 포털. 슬라이드 핵심 요약과 상세 노트, 키워드 검색, 1주차 실전 과제 워크시트를 한 곳에서.">
+<meta name="theme-color" content="#00427a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230057b8'/%3E%3Ctext x='32' y='42' font-size='28' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="site-head" id="site-head">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="1주차 강의 포털 홈">
+        <span class="brand-mark" aria-hidden="true">1인</span>
+        <span class="brand-tx">
+          <span class="brand-org">KAIST 창업원</span>
+          <span class="brand-name"><span class="bn-long">1인 창업가 과정 · 1주차 강의 포털</span><span class="bn-short">1주차 강의 포털</span></span>
+        </span>
+      </a>
+      <div class="search" id="search-root">
+        <span class="search-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <label class="sr-only" for="search-input">강의 키워드 검색</label>
+        <input id="search-input" class="search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="강의 키워드 검색 — 예: 손익분기, AI 에이전트" aria-controls="search-panel" aria-expanded="false">
+        <button class="search-clear" id="search-clear" type="button" hidden aria-label="검색어 지우기">×</button>
+        <div class="search-panel" id="search-panel" hidden></div>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-tabs" aria-label="강의 빠른 이동">
+    <a data-nav="home" href="#home">개요</a>
+    <a data-nav="lec1" href="#lec1">1강</a>
+    <a data-nav="lec2" href="#lec2">2강</a>
+    <a data-nav="lec3" href="#lec3">3강</a>
+    <a data-nav="lec4" href="#lec4">4강</a>
+    <a data-nav="worksheet" href="#worksheet">과제</a>
+    <a data-nav="materials" href="#materials">자료</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="1주차 강의 목차">
+    <div>
+      <div class="side-label">1주차 학습</div>
+      <nav class="side-nav" aria-label="페이지 이동">
+        <a data-nav="home" href="#home"><span class="sn-ico">⌂</span><span>과정 개요</span></a>
+      </nav>
+    </div>
+    <div>
+      <div class="side-label">강의</div>
+      <nav class="side-nav" id="side-lectures" aria-label="강의 선택"></nav>
+    </div>
+    <div>
+      <div class="side-label">실습 · 자료</div>
+      <nav class="side-nav" aria-label="실습과 자료">
+        <a data-nav="worksheet" href="#worksheet"><span class="sn-ico">✎</span><span>1주차 과제 워크시트</span></a>
+        <a data-nav="materials" href="#materials"><span class="sn-ico">⤓</span><span>자료실 (PDF · 음성)</span></a>
+      </nav>
+    </div>
+    <div class="side-card">
+      <div class="sc-title">업데이트 안내</div>
+      <p>1강은 전체 자료가 공개됐고, 2~4강은 제작이 끝나는 대로 이 사이트에 순차 업데이트됩니다.</p>
+      <a href="#materials">자료실 보기 →</a>
+    </div>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <div id="view-dynamic"></div>
+
+    <!-- ─────────────── 1주차 실전 과제 워크시트 ─────────────── -->
+    <section id="view-worksheet" class="view" hidden aria-label="1주차 실전 과제 워크시트">
+      <div class="ws-head no-print">
+        <div class="eyebrow-pill">WEEK 01 · 실전 과제</div>
+        <h1>1주차 실전 과제 워크시트</h1>
+        <p>일상에서 겪은 불편함 3가지를 적고, 그중 하나를 골라 <b>타깃 · 고통 · 해결책</b>으로 정리해 보세요. 입력한 내용은 이 브라우저에 <b>자동 저장</b>됩니다.</p>
+        <div class="ws-toolbar">
+          <div class="ws-status" id="ws-status" aria-live="polite">아직 입력된 내용이 없습니다.</div>
+          <div class="ws-btns">
+            <button class="btn btn-primary" id="ws-print" type="button">인쇄 / PDF 저장</button>
+            <button class="btn btn-ghost" id="ws-reset" type="button">내용 지우기</button>
+          </div>
+        </div>
+        <p class="ws-tip">TIP · 브라우저 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 과제 파일로 저장됩니다. 인쇄할 때는 워크시트와 입력한 내용만 깔끔하게 출력됩니다.</p>
+      </div>
+
+      <div class="ws-sheet" id="ws-sheet">
+        <div class="ws-print-head">
+          <div class="wph-org">KAIST 창업원 · 1인 창업가 과정</div>
+          <div class="wph-title">1주차 실전 과제 워크시트</div>
+        </div>
+
+        <div class="ws-idrow">
+          <label for="ws-name"><span>이름</span><input id="ws-name" type="text" autocomplete="off" placeholder="홍길동"></label>
+          <label for="ws-date"><span>날짜</span><input id="ws-date" type="date"></label>
+        </div>
+
+        <section class="ws-step" aria-labelledby="ws-h1">
+          <div class="ws-step-head">
+            <span class="ws-step-no">STEP 1</span>
+            <h2 id="ws-h1">일상에서 겪은 불편함 3가지</h2>
+          </div>
+          <p class="ws-step-desc">길을 가다가, 돈을 내다가, 회사에서 일하면서 느낀 답답한 순간이면 충분합니다. 거창하게 생각하지 않아도 됩니다.</p>
+
+          <div class="ws-items">
+            <div class="ws-item">
+              <div class="ws-item-no" aria-hidden="true">1</div>
+              <label for="ws-s1-1-situation">어떤 상황이었나요? <span class="ws-hint">어디서 · 언제</span></label>
+              <input id="ws-s1-1-situation" type="text" autocomplete="off" placeholder="예: 아침 8시 버스 정류장에서">
+              <label for="ws-s1-1-pain">어떤 점이 불편했나요?</label>
+              <textarea id="ws-s1-1-pain" rows="2" placeholder="예: 버스가 언제 오는지 몰라 매일 10분을 불안하게 기다린다"></textarea>
+            </div>
+            <div class="ws-item">
+              <div class="ws-item-no" aria-hidden="true">2</div>
+              <label for="ws-s1-2-situation">어떤 상황이었나요? <span class="ws-hint">어디서 · 언제</span></label>
+              <input id="ws-s1-2-situation" type="text" autocomplete="off" placeholder="예: 카페에서 결제할 때">
+              <label for="ws-s1-2-pain">어떤 점이 불편했나요?</label>
+              <textarea id="ws-s1-2-pain" rows="2" placeholder="예: 적립·쿠폰이 여러 앱에 흩어져 있어 하나씩 확인해야 한다"></textarea>
+            </div>
+            <div class="ws-item">
+              <div class="ws-item-no" aria-hidden="true">3</div>
+              <label for="ws-s1-3-situation">어떤 상황이었나요? <span class="ws-hint">어디서 · 언제</span></label>
+              <input id="ws-s1-3-situation" type="text" autocomplete="off" placeholder="예: 팀 회의가 끝난 직후">
+              <label for="ws-s1-3-pain">어떤 점이 불편했나요?</label>
+              <textarea id="ws-s1-3-pain" rows="2" placeholder="예: 회의록을 다시 정리하고 할 일을 옮겨 적는 데 30분이 넘게 든다"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="ws-step" aria-labelledby="ws-h2">
+          <div class="ws-step-head">
+            <span class="ws-step-no">STEP 2</span>
+            <h2 id="ws-h2">타깃 · 고통 · 해결책 정리</h2>
+          </div>
+          <p class="ws-step-desc">STEP 1의 세 가지 중 가장 마음에 드는 것 <b>하나</b>를 골라, “누가 · 언제 · 얼마나 아픈가”의 문제로 다듬어 보세요.</p>
+
+          <div class="ws-pick" role="radiogroup" aria-label="고른 불편함">
+            <span class="ws-pick-label">고른 불편함</span>
+            <label class="ws-radio"><input type="radio" name="ws-pick" value="1"><span>1번</span></label>
+            <label class="ws-radio"><input type="radio" name="ws-pick" value="2"><span>2번</span></label>
+            <label class="ws-radio"><input type="radio" name="ws-pick" value="3"><span>3번</span></label>
+          </div>
+
+          <div class="ws-grid2">
+            <div class="ws-field">
+              <label for="ws-target">타깃 고객 <span class="ws-hint">누가 · 언제 · 얼마나 자주</span></label>
+              <textarea id="ws-target" rows="3" placeholder="예: 출근 시간이 매일 들쭉날쭉한 20~30대 직장인. 아침 8시마다 버스 도착 시간을 몰라 불안해한다."></textarea>
+            </div>
+            <div class="ws-field">
+              <label for="ws-pain">고통 <span class="ws-hint">얼마나 아픈가 · 지금은 어떻게 해결하나</span></label>
+              <textarea id="ws-pain" rows="3" placeholder="예: 하루 10분씩, 한 달에 5시간을 버린다. 지금은 지도 앱을 열어 보는 정도로만 해결하고 있다."></textarea>
+            </div>
+          </div>
+          <div class="ws-field">
+            <label for="ws-solution">해결책 <span class="ws-hint">내가 만들 수 있는 가장 작은 해결책 한 줄</span></label>
+            <textarea id="ws-solution" rows="2" placeholder="예: 내 정류장 버스 도착 시간을 아침마다 알림으로 보내 주는 작은 앱"></textarea>
+          </div>
+        </section>
+
+        <section class="ws-step ws-step-fit" aria-labelledby="ws-h3">
+          <div class="ws-step-head">
+            <span class="ws-step-no">STEP 3 · 선택</span>
+            <h2 id="ws-h3">1인 창업 적합도 빠른 점검</h2>
+          </div>
+          <p class="ws-step-desc">4강의 ‘1인 창업 적합도 점수표’ 4가지 기준입니다. 내 후보에 해당하면 체크해 보세요.</p>
+          <div class="ws-fit-grid">
+            <label class="ws-check"><input type="checkbox" id="ws-fit-1"><span><b>고통의 크기</b> — 자주 반복되고, 지금도 돈·시간을 쓰며 참고 있다</span></label>
+            <label class="ws-check"><input type="checkbox" id="ws-fit-2"><span><b>지불 의사</b> — 이미 비슷한 해결에 돈을 쓰는 고객이 보인다</span></label>
+            <label class="ws-check"><input type="checkbox" id="ws-fit-3"><span><b>실행 가능성</b> — 내가 혼자·AI로 15주 안에 만들 수 있다</span></label>
+            <label class="ws-check"><input type="checkbox" id="ws-fit-4"><span><b>검증 속도</b> — 15주 안에 첫 고객을 직접 만날 수 있다</span></label>
+          </div>
+        </section>
+
+        <div class="ws-foot-note">— KAIST 창업원 · 1인 창업가 과정 · 1주차 실전 과제 워크시트 —</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="f-brand"><span class="brand-mark small" aria-hidden="true">1인</span><span>KAIST 창업원 · 1인 창업가 과정 — 1주차 학습 포털</span></div>
+    <div class="f-meta">강의: 최명재 교수 · 1~4강 슬라이드 요약과 강의 스크립트 수록 · 2~4강 자료는 순차 업데이트</div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">이 페이지는 강의 요약을 불러오기 위해 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요.</div>
+</noscript>
+
+<script src="data/registry.js"></script>
+<script src="data/transcripts.js"></script>
+<script src="data/lecture1.js"></script>
+<script src="data/lecture2.js"></script>
+<script src="data/lecture3.js"></script>
+<script src="data/lecture4.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
